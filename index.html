@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Your PetNexa Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e9ecef; /* Light grey background from your image */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2e66f6; /* Blue title color */
+            font-size: 2rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2e66f6;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .btn-delete {
+            width: 100%;
+            background-color: #f24e4e; /* Red button color */
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-delete:hover {
+            background-color: #d93f3f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Delete Your PetNexa Account</h1>
+    <p>We're sorry to see you go. Please submit this form to request permanent deletion of your account.</p>
+
+    <form id="deletionForm">
+        <div class="form-group">
+            <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+            <input type="email" id="email" placeholder="Enter your registered email" required>
+        </div>
+        <div class="form-group">
+            <input type="tel" id="phone" placeholder="Registered phone number" required>
+        </div>
+        <div class="form-group">
+            <textarea id="reason" placeholder="Reason for leaving (optional)"></textarea>
+        </div>
+        <button type="submit" class="btn-delete">Delete My Account</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('deletionForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const reason = document.getElementById('reason').value;
+
+        // This opens the user's email app with the details filled in
+        const mailtoLink = `mailto:support@petnexa.com?subject=Account Deletion Request - ${name}&body=Full Name: ${name}%0D%0AEmail: ${email}%0D%0APhone: ${phone}%0D%0AReason: ${reason}`;
+        
+        window.location.href = mailtoLink;
+        
+        alert("Thank you. An email draft has been created. Please send it to complete your request.");
+    });
+</script>
+
+</body>
+</html>
